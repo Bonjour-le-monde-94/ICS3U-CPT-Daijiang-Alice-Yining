@@ -1,0 +1,19 @@
+import json
+import settings
+
+
+def read_user_data():
+    try:
+        with open("user_data.json",'r') as f:
+            return json.load(f)
+    except:
+        with open("user_data.json",'w') as f:
+            json.dump(settings.DEFAULT_USER_DATA,f)
+        with open("user_data.json",'r') as f:
+            return json.load(f)
+
+
+def save_user_data(data:list):
+    with open("user_data.json",'w') as f:
+        json.dump(data,f)
+ 
